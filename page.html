@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>真人街景 · 居中独白 | 映格</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101113;color:#f5f4ef;font:14px -apple-system,"PingFang SC",sans-serif;--a:#ffbd65;color-scheme:dark}header,section,.row,button,.controls,nav{display:flex;align-items:center}header,section,.row{justify-content:space-between}header{height:66px;padding:0 4%;border-bottom:1px solid #292b2e}b{font-size:18px;letter-spacing:2px}header span{margin-left:16px;padding-left:16px;border-left:1px solid #414348;color:#a6a7ad;font-size:13px;letter-spacing:1px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}header svg{width:32px;height:30px;margin-right:10px;color:var(--a)}
+main{width:min(92%,1180px,max(820px,calc((100vh - 340px)*2.204)));margin:auto;padding:30px 0}h1{font-size:clamp(20px,2vw,28px);font-weight:580;letter-spacing:.6px;margin:0 0 8px}small,time,.ruler{font:12px ui-monospace,Menlo,monospace;color:#969aa2}button{justify-content:center;border:0;cursor:pointer;color:#d8dade;background:transparent;gap:7px;padding:8px;border-radius:8px;font-size:14px;white-space:nowrap}button:hover{background:#ffffff13;color:white}button:focus-visible,input:focus-visible,textarea:focus{outline:2px solid var(--a)}.btn{background:#232528;border:1px solid #393b3f;padding:10px 15px}.gold,.gold:hover{background:var(--a);color:#221808;font-weight:600}.gold:hover{filter:brightness(1.1)}
+#screen{position:relative;aspect-ratio:1904/864;background:black;border-radius:12px;overflow:hidden;margin:21px 0 0;cursor:pointer}video,canvas{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}canvas{pointer-events:none}.controls{display:grid;grid-template-columns:1fr auto 1fr;height:76px}.controls nav{gap:9px}nav:last-child{justify-content:flex-end}time{font-size:13px;color:#81858b}time strong{color:white;font-weight:500}#play{width:44px;height:44px;border-radius:50%}#play svg{fill:currentColor}button.on{color:var(--a)}#speed{font:14px Menlo,monospace}
+#track{position:relative;cursor:pointer;touch-action:none;margin:8px 1px 0;height:clamp(44px,5vw,66px);border-radius:6px;background:linear-gradient(#0002,#0002),url(@strip@) center/100% 100%}#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}#track:focus-within{outline:1px solid #ffd398}#head{position:absolute;width:2px;top:-5px;bottom:-5px;background:var(--a);box-shadow:0 0 4px black;pointer-events:none}#head:before{content:"";position:absolute;left:-5px;width:12px;height:11px;border-radius:3px 3px 6px 6px;background:var(--a)}.ruler{position:relative;margin:14px 0;height:18px;font-size:11px}.ruler span{position:absolute;transform:translateX(-50%)}.ruler span:first-child{transform:none}
+dialog{border:1px solid #424448;border-radius:16px;background:#1c1e21;color:white;width:min(450px,92%);padding:22px}dialog::backdrop{background:#0009}textarea{width:100%;margin:18px 0 10px;border:1px solid #494a50;border-radius:7px;background:#101113;color:white;padding:14px;resize:vertical;font:17px/1.7 "Songti SC",serif}p{color:#aaaeb4;font-size:13px;line-height:1.7;margin:0 0 20px}#screen:fullscreen{width:100vw;height:100vh;margin:0;border-radius:0}#screen:fullscreen canvas{object-fit:contain}#screen:fullscreen #exit{display:flex;position:absolute;right:16px;top:16px;background:#1119}#exit{display:none}
+@media(max-width:660px){header{height:56px}main{padding-top:22px}.controls{display:flex;flex-wrap:wrap;height:auto;justify-content:space-between;margin:12px 0}.controls nav{gap:2px}.controls nav:nth-child(2){order:3;width:100%;justify-content:center;gap:14px}time,small{font-size:11px}.btn{font-size:13px;padding:9px}#screen{margin-top:16px}.ruler{font-size:10px}h1{font-size:18px}#track{height:32px;background-size:100% 100%,100% 100%}}
+</style>
+<header><nav><svg viewBox="0 0 32 28" style="fill:currentColor;stroke:none"><path d="M0 23 9 5h6L6 23zm10 0L19 5h6l-9 18zm10 0 6-12 6 12z"/></svg><b>映格</b><span>动效预览</span></nav><button id="save" class="btn"><i data-i="save"></i>保存字幕</button></header>
+<main><section><div><h1>真人街景 · 居中独白</h1><small>1904 × 864　 /　 30 FPS　 /　 5.47 s</small></div><button id="edit" class="btn"><i data-i="edit"></i>编辑字幕</button></section>
+<div id="screen"><video id="v" playsinline preload="auto" poster="@still@" src="@video@"></video><canvas id="c" width="1904" height="864"></canvas><button id="exit" title="退出全屏"><i data-i="full"></i></button></div>
+<div class="controls"><nav><time><strong id="now">00:02.00</strong> / 00:05.47</time></nav><nav><button id="prev" title="上一帧 ←"><i data-i="prev"></i></button><button class="gold" id="play" title="从头播放（空格）"><i data-i="play"></i></button><button id="next" title="下一帧 →"><i data-i="next"></i></button></nav>
+<nav><button id="speed" title="播放速度">1×</button><button id="loop" title="循环播放"><i data-i="loop"></i></button><button id="sound" title="静音"><i data-i="sound"></i></button><button id="full" title="全屏"><i data-i="full"></i></button></nav></div>
+<div id="track"><div id="head"></div><input type="range" min="0" max="164" step="1" value="60" id="seek" aria-label="播放进度"></div><div class="ruler" id="ticks"></div>
+<dialog id="modal"><div class="row"><b>编辑字幕</b><button id="closeBtn" title="关闭">✕</button></div><textarea rows="3" maxlength="120" id="copyText" aria-label="独白文案">我就是一个一事无成的    26岁  男青年</textarea><p id="hint">最多三行，同时居中显示。修改只影响字幕，保留原声。</p><div class="row"><button id="reset">恢复原文</button><button id="apply" class="btn gold">应用并播放</button></div></dialog></main>
+<script>
+const $=x=>document.getElementById(x),v=$('v'),ctx=$('c').getContext('2d'),icons={save:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',edit:'M4 6V4h16v2M12 4v16m-4 0h8',play:'M6 4l13 8-13 8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',prev:'M5 5v14M19 5 9 12l10 7z',next:'M19 5v14M5 5l10 7-10 7z',full:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',loop:'M4 11V8q0-3 3-3h12l-3-3m3 3-3 3M20 13v3q0 3-3 3H5l3 3m-3-3 3-3',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5'}
+function icon(i){return '<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'}
+document.querySelectorAll('i').forEach(i=>i.outerHTML=icon(i.dataset.i))
+document.querySelectorAll('button[title]').forEach(b=>b.ariaLabel=b.title)
+const original=$('copyText').value,D=164/30;let words=original,fresh=true,raf
+for(let i=0;i<6;i++)$('ticks').innerHTML+='<span style="left:'+i/D*100+'%">00:0'+i+'</span>'
+function caption(){ctx.clearRect(0,0,1904,864);let lines=words.split('\n'),size=48;for(;size>12;size--){ctx.font=size+'px "Songti SC","STSong","SimSun",serif';if(lines.every(l=>ctx.measureText(l).width<1730))break}
+ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fffefa';ctx.shadowBlur=9;ctx.shadowColor='#081122';lines.forEach((l,i)=>ctx.fillText(l,952,432+(i-(lines.length-1)/2)*(size+16),1730))}
+function sync(){let t=fresh?2:v.currentTime,f=Math.round(t*30);$('c').style.opacity=Math.max(0,Math.min(1,(f-18)/9,(128-f)/16));$('now').textContent='00:0'+t.toFixed(2);$('head').style.left=Math.min(100,t/D*100)+'%';$('seek').value=f}
+function tick(){sync();if(!v.paused)raf=requestAnimationFrame(tick)}
+function jump(f){fresh=false;v.currentTime=Math.max(0,Math.min(164,f))/30;sync()}
+function toggle(){if(v.paused){if(fresh||v.ended||v.currentTime>=D-.001)jump(0);v.play()}else v.pause()}
+function status(){let p=$('play');p.innerHTML=icon(v.paused?'play':'pause');p.ariaLabel=p.title=v.paused?'播放（空格）':'暂停（空格）';cancelAnimationFrame(raf);tick()}
+v.onplay=v.onpause=status;v.onseeked=v.ontimeupdate=sync;v.onerror=()=>alert('请用 Chrome 或 Safari 打开此网页。')
+function init(){if(fresh)v.currentTime=2}
+if(v.readyState)init();else v.onloadedmetadata=init
+caption();sync()
+$('play').onclick=$('screen').onclick=toggle
+$('seek').oninput=e=>{v.pause();jump(+e.target.value)}
+function step(n){v.pause();jump(Math.round((fresh?2:v.currentTime)*30)+n)}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('speed').onclick=()=>{v.playbackRate=({1:1.5,1.5:2,2:.5,.5:.75,.75:1})[v.playbackRate];$('speed').textContent=v.playbackRate+'×'}
+$('loop').onclick=()=>{$('loop').classList.toggle('on',v.loop=!v.loop);$('loop').ariaPressed=v.loop}
+$('sound').onclick=()=>{v.muted=!v.muted;$('sound').innerHTML=icon(v.muted?'mute':'sound');$('sound').ariaLabel=$('sound').title=v.muted?'开启声音':'静音'}
+$('full').onclick=()=>{if($('screen').requestFullscreen)$('screen').requestFullscreen();else alert('可将设备横屏预览。')}
+$('exit').onclick=e=>{e.stopPropagation();document.exitFullscreen()}
+const modal=$('modal'),box=$('copyText')
+$('edit').onclick=()=>{v.pause();box.value=words;modal.showModal();box.focus()}
+$('reset').onclick=()=>box.value=original
+$('closeBtn').onclick=()=>modal.close()
+$('apply').onclick=()=>{let lines=box.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length||lines.length>3){$('hint').textContent='请输入 1 到 3 行文字。';return}words=lines.join('\n');caption();modal.close();jump(0);toggle()}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='字幕.txt';a.href=URL.createObjectURL(new Blob([words],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.onkeydown=e=>{if(modal.open)return;if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space')toggle();else step(e.code==='ArrowLeft'?-1:1)}}
+</script></html>
